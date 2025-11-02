@@ -1,0 +1,54 @@
+{
+  "name": "wasla-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Wasla app",
+  "private": true,
+  "proxy": "http://localhost:5003",
+  "dependencies": {
+    "@headlessui/react": "^2.2.9",
+    "@react-pdf-viewer/core": "^3.12.0",
+    "@react-pdf-viewer/default-layout": "^3.12.0",
+    "axios": "^0.27.2",
+    "framer-motion": "^10.0.0",
+    "lucide-react": "^0.475.0",
+    "mdb-react-ui-kit": "^9.0.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^3.11.174",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.7.4",
+    "react-icons": "^5.4.0",
+    "react-localization": "^2.0.6",
+    "react-responsive": "^10.0.0",
+    "react-router-dom": "^6.28.2",
+    "react-scripts": "5.0.1",
+    "rsuite": "^5.83.3",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "tailwindcss": "^3.4.18",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "keywords": [
+    "react",
+    "frontend"
+  ],
+  "license": "MIT",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
