@@ -6,25 +6,21 @@ import { useNavigate } from "react-router-dom";
 // Updated function to match your backend endpoint
 const SendRequestContract = async () => {
   try {
-    const response = await fetch(
-      "http://localhost:5003/api/account_firm/getContracts",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-      }
-    );
+    const response = await fetch("https://wasla-deploy.onrender.com/api/account_firm/getContracts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
 
     const data = await response.json();
 
     if (response.ok) {
       return data; // This will return the full response with message and data
     }
-  } catch (error) {
-    console.log(error);
-    console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+  } catch (error) {console.log(error);
+                   console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
     return "404";
   }
 };
@@ -44,7 +40,7 @@ import {
   CheckCircle,
   XCircle,
   AlertCircle,
-  X,
+  X
 } from "lucide-react";
 import axios from "axios";
 
@@ -60,9 +56,9 @@ export default function ContractsPages() {
   const [showOfferModal, setShowOfferModal] = useState(false);
   const [selectedContractId, setSelectedContractId] = useState(null);
   const [offerFormData, setOfferFormData] = useState({
-    price: "",
-    deadline: "",
-    description: "",
+    price: '',
+    deadline: '',
+    description: ''
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -101,15 +97,15 @@ export default function ContractsPages() {
   };
 
   const setOffer = async (requestID, offerData) => {
-    const url = "http://localhost:5003/api/account_firm/addOffer";
+    const url = "https://wasla-deploy.onrender.com/api/account_firm/addOffer";
     try {
       const response = await axios.post(
         url,
-        {
+        { 
           request: requestID,
           askedPrice: parseFloat(offerData.price),
           deadline: offerData.deadline,
-          description: offerData.description,
+          description: offerData.description
         },
         { withCredentials: true }
       );
@@ -124,9 +120,9 @@ export default function ContractsPages() {
   const handleSetOfferClick = (contractId) => {
     setSelectedContractId(contractId);
     setOfferFormData({
-      price: "",
-      deadline: "",
-      description: "",
+      price: '',
+      deadline: '',
+      description: ''
     });
     setShowOfferModal(true);
   };
@@ -142,13 +138,13 @@ export default function ContractsPages() {
         // Success - close modal and refresh contracts
         setShowOfferModal(false);
         fetchContracts();
-        alert("Offer submitted successfully!");
+        alert('Offer submitted successfully!');
       } else {
-        alert("Failed to submit offer. Please try again.");
+        alert('Failed to submit offer. Please try again.');
       }
     } catch (error) {
-      console.error("Error submitting offer:", error);
-      alert("An error occurred while submitting the offer.");
+      console.error('Error submitting offer:', error);
+      alert('An error occurred while submitting the offer.');
     } finally {
       setSubmitting(false);
     }
@@ -159,16 +155,16 @@ export default function ContractsPages() {
     setShowOfferModal(false);
     setSelectedContractId(null);
     setOfferFormData({
-      price: "",
-      deadline: "",
-      description: "",
+      price: '',
+      deadline: '',
+      description: ''
     });
   };
 
   const handleInputChange = (field, value) => {
-    setOfferFormData((prev) => ({
+    setOfferFormData(prev => ({
       ...prev,
-      [field]: value,
+      [field]: value
     }));
   };
 
@@ -190,18 +186,14 @@ export default function ContractsPages() {
     return new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
-      day: "numeric",
+      day: "numeric"
     });
   };
 
-  const filteredContracts = contracts.filter((contract) => {
-    const matchesSearch =
-      contract.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      contract.rejectionMessage
-        ?.toLowerCase()
-        .includes(searchTerm.toLowerCase());
-    const matchesStatus =
-      statusFilter === "all" || contract.status === statusFilter;
+  const filteredContracts = contracts.filter(contract => {
+    const matchesSearch = contract.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         contract.rejectionMessage?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = statusFilter === "all" || contract.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
 
@@ -211,9 +203,7 @@ export default function ContractsPages() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-gray-800 mb-2">
-            Loading...
-          </h2>
+          <h2 className="text-xl font-semibold text-gray-800 mb-2">Loading...</h2>
           <p className="text-gray-600">Preparing contracts data...</p>
         </div>
       </div>
@@ -258,8 +248,7 @@ export default function ContractsPages() {
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Contracts</h1>
               <p className="text-gray-600 mt-1">
-                set offers and view all pending contracts ({contracts.length}{" "}
-                total)
+                set offers and view all pending contracts ({contracts.length} total)
               </p>
             </div>
             <div className="flex items-center space-x-4">
@@ -306,31 +295,20 @@ export default function ContractsPages() {
         {filteredContracts.length === 0 ? (
           <div className="bg-white rounded-lg shadow-sm border p-12 text-center">
             <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
-              No contracts found
-            </h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No contracts found</h3>
             <p className="text-gray-600">
-              {contracts.length === 0
-                ? "You don't have any contracts yet."
-                : "No contracts match your current filters."}
+              {contracts.length === 0 ? "You don't have any contracts yet." : "No contracts match your current filters."}
             </p>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredContracts.map((contract, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow"
-              >
+              <div key={index} className="bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow">
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-2">
                       {getStatusIcon(contract.status)}
-                      <span
-                        className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(
-                          contract.status
-                        )}`}
-                      >
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(contract.status)}`}>
                         {contract.status}
                       </span>
                     </div>
@@ -341,9 +319,7 @@ export default function ContractsPages() {
 
                   <div className="space-y-3">
                     <div>
-                      <label className="text-sm font-medium text-gray-500">
-                        Description
-                      </label>
+                      <label className="text-sm font-medium text-gray-500">Description</label>
                       <p className="text-gray-900 mt-1">
                         {contract.description || "No description provided"}
                       </p>
@@ -353,9 +329,7 @@ export default function ContractsPages() {
                       <div className="flex items-center space-x-2">
                         <DollarSign className="w-4 h-4 text-green-600" />
                         <span className="text-sm text-gray-500">Budget:</span>
-                        <span className="font-medium text-gray-900">
-                          ${contract.budget.toLocaleString()}
-                        </span>
+                        <span className="font-medium text-gray-900">${contract.budget.toLocaleString()}</span>
                       </div>
                     )}
 
@@ -384,17 +358,12 @@ export default function ContractsPages() {
                       </div>
                     )}
 
-                    {contract.rejectionMessage &&
-                      contract.status === "rejected" && (
-                        <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-                          <label className="text-sm font-medium text-red-800">
-                            Rejection Reason
-                          </label>
-                          <p className="text-red-700 text-sm mt-1">
-                            {contract.rejectionMessage}
-                          </p>
-                        </div>
-                      )}
+                    {contract.rejectionMessage && contract.status === "rejected" && (
+                      <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                        <label className="text-sm font-medium text-red-800">Rejection Reason</label>
+                        <p className="text-red-700 text-sm mt-1">{contract.rejectionMessage}</p>
+                      </div>
+                    )}
                   </div>
 
                   <div className="mt-6 pt-4 border-t flex justify-between">
@@ -403,8 +372,8 @@ export default function ContractsPages() {
                     </button>
                     {contract.status === "pending" && (
                       <div className="flex space-x-2">
-                        <button
-                          onClick={() => handleSetOfferClick(contract._id)}
+                        <button 
+                          onClick={() => handleSetOfferClick(contract._id)} 
                           className="text-green-600 hover:text-green-800 font-medium text-sm"
                         >
                           Set Offer
@@ -424,9 +393,7 @@ export default function ContractsPages() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Submit Offer
-              </h3>
+              <h3 className="text-lg font-semibold text-gray-900">Submit Offer</h3>
               <button
                 onClick={handleModalClose}
                 disabled={submitting}
@@ -447,7 +414,7 @@ export default function ContractsPages() {
                   min="0"
                   required
                   value={offerFormData.price}
-                  onChange={(e) => handleInputChange("price", e.target.value)}
+                  onChange={(e) => handleInputChange('price', e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="Enter offer price"
                   disabled={submitting}
@@ -462,9 +429,7 @@ export default function ContractsPages() {
                   type="date"
                   required
                   value={offerFormData.deadline}
-                  onChange={(e) =>
-                    handleInputChange("deadline", e.target.value)
-                  }
+                  onChange={(e) => handleInputChange('deadline', e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   disabled={submitting}
                 />
@@ -478,9 +443,7 @@ export default function ContractsPages() {
                   rows="4"
                   required
                   value={offerFormData.description}
-                  onChange={(e) =>
-                    handleInputChange("description", e.target.value)
-                  }
+                  onChange={(e) => handleInputChange('description', e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="Describe your offer details..."
                   disabled={submitting}
@@ -507,7 +470,7 @@ export default function ContractsPages() {
                       Submitting...
                     </>
                   ) : (
-                    "Submit Offer"
+                    'Submit Offer'
                   )}
                 </button>
               </div>
@@ -517,4 +480,6 @@ export default function ContractsPages() {
       )}
     </div>
   );
+
 }
+

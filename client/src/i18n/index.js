@@ -27,7 +27,6 @@ const resources = {
           buttons: {
             getSolutions: "Get Financial Solutions",
             joinFirm: "Join as an Accounting Firm",
-            dispContracts: "Display available Contracts",
           },
         },
         features: {
@@ -977,7 +976,6 @@ const resources = {
           buttons: {
             getSolutions: "احصل على حلول محاسبية",
             joinFirm: "انضم كمكتب محاسبي",
-            dispContracts: "استعرض العقود المتاحة",
           },
         },
         features: {

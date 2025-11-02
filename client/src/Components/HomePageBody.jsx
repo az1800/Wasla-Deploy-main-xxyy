@@ -1421,16 +1421,13 @@ function HomePageBody() {
                 <span>{t("homepage.hero.buttons.getSolutions")}</span>
                 <ArrowRight className="btn-icon" />
               </button>
-              {isAccountingFirm && (
-                <button
-                  className="btn-primary-hero"
-                  onClick={() => handleNavigation("ContractsPage")}
-                >
-                  {/* <span>Display available Contracts</span> */}
-                  <span>{t("homepage.hero.buttons.dispContracts")}</span>
-                  <ArrowRight className="btn-icon" />
-                </button>
-              )}
+  {isAccountingFirm&&<button
+                className="btn-primary-hero"
+                onClick={() => handleNavigation("ContractsPage")}
+              >
+                <span>Display available Contracts</span>
+                <ArrowRight className="btn-icon" />
+              </button>}
               {/* Only show accounting firm signup button if conditions are met */}
               {shouldShowJoinButtons && (
                 <button
@@ -1962,3 +1959,4 @@ function HomePageBody() {
 }
 
 export default HomePageBody;
+

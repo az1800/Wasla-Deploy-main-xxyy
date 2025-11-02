@@ -10,7 +10,7 @@
 // import "@react-pdf-viewer/core/lib/styles/index.css";
 // import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 
-// const socket = io("http://localhost:5003");
+// const socket = io("https://wasla-deploy.onrender.com");
 
 // function ChatArea({ conversationId, currentUserId, userType }) {
 //   const [chatMessages, setChatMessages] = useState([]);
@@ -42,7 +42,7 @@
 //     if (!conversationId) return;
 //     socket.emit("join_conversation", conversationId);
 //     axios
-//       .get(`http://localhost:5003/api/direct_chat/messages/${conversationId}`)
+//       .get(`https://wasla-deploy.onrender.com/api/direct_chat/messages/${conversationId}`)
 //       .then((res) => setChatMessages(res.data))
 //       .catch((err) => console.error("Error fetching messages:", err));
 //   }, [conversationId]);
@@ -63,7 +63,7 @@
 //       formData.append("file", file);
 //       try {
 //         const res = await axios.post(
-//           "http://localhost:5003/api/direct_chat/upload",
+//           "https://wasla-deploy.onrender.com/api/direct_chat/upload",
 //           formData
 //         );
 //         fileUrl = res.data.fileUrl;
@@ -93,7 +93,7 @@
 //     formData.append("chatFile", deliverableFile);
 //     try {
 //       const res = await axios.post(
-//         "http://localhost:5003/api/direct_chat/send-watermarked-message",
+//         "https://wasla-deploy.onrender.com/api/direct_chat/send-watermarked-message",
 //         formData,
 //         { withCredentials: true }
 //       );
@@ -124,7 +124,7 @@
 //       }
 
 //       const response = await axios.get(
-//         `http://localhost:5003/api/direct_chat/conversation/${conversationId}`
+//         `https://wasla-deploy.onrender.com/api/direct_chat/conversation/${conversationId}`
 //       );
 //       const request = response.data;
 
@@ -171,7 +171,7 @@
 //             <div className="h-[500px] border rounded">
 //               <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
 //                 <Viewer
-//                   fileUrl={`http://localhost:5003${getWatermarkedPath(
+//                   fileUrl={`https://wasla-deploy.onrender.com${getWatermarkedPath(
 //                     finalDeliverable
 //                   )}`}
 //                   plugins={[defaultLayoutPluginInstance]}
@@ -180,7 +180,7 @@
 //             </div>
 //           ) : (
 //             <a
-//               href={`http://localhost:5003${getWatermarkedPath(
+//               href={`https://wasla-deploy.onrender.com${getWatermarkedPath(
 //                 finalDeliverable
 //               )}`}
 //               download
@@ -213,7 +213,7 @@
 //               <p className="text-sm break-words">{msg.text}</p>
 //               {msg.file && (
 //                 <a
-//                   href={`http://localhost:5003${msg.file}`}
+//                   href={`https://wasla-deploy.onrender.com${msg.file}`}
 //                   target="_blank"
 //                   rel="noopener noreferrer"
 //                   className="mt-2 inline-flex items-center gap-1 text-white underline"
@@ -338,9 +338,9 @@ import { useNavigate } from "react-router-dom";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 
-const socket = io("http://localhost:5003", {
+const socket = io("https://wasla-deploy.onrender.com", {
   withCredentials: true,
-  transports: ["websocket", "polling"],
+  transports: ["websocket", "polling"]
 });
 
 function ChatArea({ conversationId, currentUserId, userType }) {
@@ -378,7 +378,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
     if (!conversationId) return;
     socket.emit("join_conversation", conversationId);
     axios
-      .get(`http://localhost:5003/api/direct_chat/messages/${conversationId}`)
+      .get(`https://wasla-deploy.onrender.com/api/direct_chat/messages/${conversationId}`)
       .then((res) => setChatMessages(res.data))
       .catch((err) => console.error("Error fetching messages:", err));
   }, [conversationId]);
@@ -401,7 +401,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
       formData.append("file", file);
       try {
         const res = await axios.post(
-          "http://localhost:5003/api/direct_chat/upload",
+          "https://wasla-deploy.onrender.com/api/direct_chat/upload",
           formData
         );
         fileUrl = res.data.fileUrl;
@@ -435,7 +435,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
 
     try {
       const res = await axios.post(
-        "http://localhost:5003/api/direct_chat/send-watermarked-message",
+        "https://wasla-deploy.onrender.com/api/direct_chat/send-watermarked-message",
         formData,
         { withCredentials: true }
       );
@@ -468,7 +468,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
       }
 
       const response = await axios.get(
-        `http://localhost:5003/api/direct_chat/conversation/${conversationId}`
+        `https://wasla-deploy.onrender.com/api/direct_chat/conversation/${conversationId}`
       );
       const request = response.data;
 
@@ -557,7 +557,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
               <div className="h-[400px] border rounded-2xl overflow-hidden">
                 <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
                   <Viewer
-                    fileUrl={`http://localhost:5003${getWatermarkedPath(
+                    fileUrl={`https://wasla-deploy.onrender.com${getWatermarkedPath(
                       finalDeliverable
                     )}`}
                     plugins={[defaultLayoutPluginInstance]}
@@ -566,7 +566,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
               </div>
             ) : (
               <a
-                href={`http://localhost:5003${getWatermarkedPath(
+                href={`https://wasla-deploy.onrender.com${getWatermarkedPath(
                   finalDeliverable
                 )}`}
                 download
@@ -614,7 +614,7 @@ function ChatArea({ conversationId, currentUserId, userType }) {
                 </p>
                 {msg.file && (
                   <a
-                    href={`http://localhost:5003${msg.file}`}
+                    href={`https://wasla-deploy.onrender.com${msg.file}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${

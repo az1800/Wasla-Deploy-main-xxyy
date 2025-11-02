@@ -91,7 +91,7 @@ function FirmsPage() {
     const fetchCriteria = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5003/api/client/filterCriteria"
+          "https://wasla-deploy.onrender.com/api/client/filterCriteria"
         );
         const data = await response.json();
 
@@ -109,7 +109,7 @@ function FirmsPage() {
     try {
       setLoading(true);
       console.log("received filters", selectedFilters, firmName);
-      const response = await fetch("http://localhost:5003/api/client/search", {
+      const response = await fetch("https://wasla-deploy.onrender.com/api/client/search", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -293,12 +293,12 @@ function FirmsPage() {
                     <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center shadow-lg">
                       {firm.image &&
                       firm.image !==
-                        "http://localhost:5003/uploads/DefualtUserPicture.jpg" ? (
+                        "https://wasla-deploy.onrender.com/uploads/DefualtUserPicture.jpg" ? (
                         <img
                           src={
                             firm.image.startsWith("http")
                               ? firm.image
-                              : "http://localhost:5003" + firm.image
+                              : "https://wasla-deploy.onrender.com" + firm.image
                           }
                           alt={firm.firmName || "Unknown Firm"}
                           className="w-full h-full object-cover"

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export async function diplayUserRequests2() {
-  const url = "http://localhost:5003/api/client/display-user-request";
+  const url = "https://wasla-deploy.onrender.com/api/client/display-user-request";
   try {
     const response = await axios.post(url, [], { withCredentials: true });
 
@@ -15,7 +15,7 @@ export async function diplayUserRequests2() {
   }
 }
 export async function deleteRequest(id) {
-  const url = "http://localhost:5003/api/client/delete-request";
+  const url = "https://wasla-deploy.onrender.com/api/client/delete-request";
   try {
     const response = await axios.post(
       url,

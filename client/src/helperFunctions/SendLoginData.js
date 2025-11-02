@@ -7,7 +7,7 @@ export async function userLoginData(email, password, type = "client") {
   };
 
   try {
-    const response = await fetch("http://localhost:5003/api/auth/login", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/login", {
       //from here u can choose the url u wnat in back-end
       method: "POST",
       headers: {
@@ -47,7 +47,7 @@ export async function userRegisterData(
   };
 
   try {
-    const response = await fetch("http://localhost:5003/api/auth/signup", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/signup", {
       //from here u can choose the url u wnat in back-end
       method: "POST",
       headers: {
@@ -88,7 +88,7 @@ export async function userRegisterData(
 //   };
 
 //   try {
-//     const response = await fetch("http://localhost:5003/api/auth/signup", {
+//     const response = await fetch("https://wasla-deploy.onrender.com/api/auth/signup", {
 //       //from here u can choose the url u wnat in back-end
 //       method: "POST",
 //       headers: {
@@ -109,22 +109,25 @@ export async function userRegisterData(
 //     console.error("Network error:", error);
 //   }
 // }
-export const firmRegisterData = async (commercialRegister) => {
+export const firmRegisterData = async (firmData) => {
   try {
-    const response = await fetch("http://localhost:5003/api/auth/signup", {
-      method: "POST",
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/signup", {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         type: "firm",
-        commercialRegister: commercialRegister,
+        firmName: firmData.firmName,
+        commercialRegister: firmData.commercialRegister,
+        certificationDetails: firmData.certificationDetails,
+        address: firmData.address,
+        email: firmData.email,
+        password: firmData.password  // ← This was missing!
       }),
-      credentials: "include",
+      credentials: "include"
     });
-
     const data = await response.json();
-
     if (response.status === 200) {
       return "200";
     } else {
@@ -144,7 +147,7 @@ export async function firmLoginData(email, password, type = "firm") {
   };
 
   try {
-    const response = await fetch("http://localhost:5003/api/auth/login", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/login", {
       //from here u can choose the url u wnat in back-end
       method: "POST",
       headers: {
@@ -176,7 +179,7 @@ export async function adminLoginData(email, password, type = "admin") {
   };
 
   try {
-    const response = await fetch("http://localhost:5003/api/auth/login", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/login", {
       //from here u can choose the url u wnat in back-end
       method: "POST",
       headers: {
@@ -199,3 +202,4 @@ export async function adminLoginData(email, password, type = "admin") {
     console.error("Network error:", error);
   }
 }
+

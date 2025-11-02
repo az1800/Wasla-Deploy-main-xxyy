@@ -20,7 +20,7 @@ export default function RequestDetails() {
         setLoading(true);
 
         const response = await fetch(
-          "http://localhost:5003/api/client/fetchOffersForCertainRequest",
+          "https://wasla-deploy.onrender.com/api/client/fetchOffersForCertainRequest",
           {
             method: "POST",
             headers: {
@@ -70,7 +70,7 @@ export default function RequestDetails() {
     if (confirmed) {
       try {
         const response = await fetch(
-          `http://localhost:5003/api/client/acceptOffer`,
+          `https://wasla-deploy.onrender.com/api/client/acceptOffer`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

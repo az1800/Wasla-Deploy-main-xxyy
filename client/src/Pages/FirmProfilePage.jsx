@@ -217,7 +217,7 @@ function FirmProfilePage() {
               <div className="bg-white/80 backdrop-blur-[10px] border border-white/20 rounded-2xl p-6 shadow-[0_10px_40px_rgba(102,126,234,0.1)] hover:shadow-[0_15px_50px_rgba(102,126,234,0.15)] hover:transform hover:-translate-y-2 transition-all duration-300">
                 <Card
                   state={"profile"}
-                  profilePic={"http://localhost:5003" + firm.image}
+                  profilePic={"https://wasla-deploy.onrender.com" + firm.image}
                   isVerified={true}
                 />
               </div>

@@ -102,7 +102,7 @@
 
 //   const fetchClients = async () => {
 //     try {
-//       const response = await fetch("http://localhost:5003/api/admin/clients", {
+//       const response = await fetch("https://wasla-deploy.onrender.com/api/admin/clients", {
 //         credentials: "include",
 //         headers: {
 //           Accept: "application/json",
@@ -203,7 +203,7 @@
 //       });
 
 //       const response = await fetch(
-//         `http://localhost:5003/api/admin/clients/${clientId}`,
+//         `https://wasla-deploy.onrender.com/api/admin/clients/${clientId}`,
 //         {
 //           method: "DELETE",
 //           headers: {
@@ -939,7 +939,7 @@ function ClientManagement() {
 
   const fetchClients = async () => {
     try {
-      const response = await fetch("http://localhost:5003/api/admin/clients", {
+      const response = await fetch("https://wasla-deploy.onrender.com/api/admin/clients", {
         credentials: "include",
         headers: {
           Accept: "application/json",
@@ -1036,7 +1036,7 @@ function ClientManagement() {
       });
 
       const response = await fetch(
-        `http://localhost:5003/api/admin/clients/${clientId}`,
+        `https://wasla-deploy.onrender.com/api/admin/clients/${clientId}`,
         {
           method: "DELETE",
           headers: {

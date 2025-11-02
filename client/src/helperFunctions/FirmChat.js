@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export async function listFirmChat() {
-  const url = "http://localhost:5003/api/direct_chat/FIRM/List-Conversation";
+  const url = "https://wasla-deploy.onrender.com/api/direct_chat/FIRM/List-Conversation";
 
   try {
     const response = await axios.post(url, [], { withCredentials: true });

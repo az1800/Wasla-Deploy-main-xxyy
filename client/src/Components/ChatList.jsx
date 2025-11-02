@@ -65,8 +65,8 @@
 //           const convId = client._id;
 //           const avatar =
 //             userType === "client"
-//               ? "http://localhost:5003" + client.firm?.accountingFirm?.image
-//               : "http://localhost:5003/uploads/1741213972306.jpg";
+//               ? "https://wasla-deploy.onrender.com" + client.firm?.accountingFirm?.image
+//               : "https://wasla-deploy.onrender.com/uploads/1741213972306.jpg";
 
 //           const name =
 //             userType === "client" ? client.firm?.name : client.client?.name;
@@ -268,8 +268,8 @@ function ChatList({ onSelectConversation }) {
               const convId = client._id;
               const avatar =
                 userType === "client"
-                  ? "http://localhost:5003" + client.firm?.accountingFirm?.image
-                  : "http://localhost:5003/uploads/1741213972306.jpg";
+                  ? "https://wasla-deploy.onrender.com" + client.firm?.accountingFirm?.image
+                  : "https://wasla-deploy.onrender.com/uploads/1741213972306.jpg";
               const name =
                 userType === "client" ? client.firm?.name : client.client?.name;
               const isSelected = selectedId === convId;

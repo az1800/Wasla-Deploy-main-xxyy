@@ -151,7 +151,7 @@ function FAQsSection() {
   useEffect(() => {
     const fetchFAQs = async () => {
       try {
-        const response = await fetch("http://localhost:5003/api/faq", {
+        const response = await fetch("https://wasla-deploy.onrender.com/api/faq", {
           method: "GET", // Use GET to retrieve FAQs
           headers: {
             "Content-Type": "application/json",

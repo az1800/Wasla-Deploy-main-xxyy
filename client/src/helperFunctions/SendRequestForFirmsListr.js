@@ -1,6 +1,6 @@
 export async function SendRequest() {
   try {
-    const response = await fetch("http://localhost:5003/api/client/firmList", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/client/firmList", {
       //from here u can choose the url u wnat in back-end
       method: "GET",
       headers: {
@@ -23,7 +23,7 @@ export async function SendRequest() {
 export async function SendRequestForFirmProfile(id) {
   try {
     const response = await fetch(
-      `http://localhost:5003/api/client/firmProfile?id=${id}`,
+      `https://wasla-deploy.onrender.com/api/client/firmProfile?id=${id}`,
       {
         //from here u can choose the url u wnat in back-end
         method: "GET",
@@ -47,7 +47,7 @@ export async function SendRequestForFirmProfile(id) {
 export async function SendRequestForFirmProfile2(id) {
   try {
     const response = await fetch(
-      `http://localhost:5003/api/account_firm/firmProfile`,
+      `https://wasla-deploy.onrender.com/api/account_firm/firmProfile`,
       {
         //from here u can choose the url u wnat in back-end
         method: "POST",
@@ -71,7 +71,7 @@ export async function SendRequestForFirmProfile2(id) {
 export async function sendRequestByName(searchedItem) {
   try {
     const response = await fetch(
-      "http://localhost:5003/api/client/firmSearch",
+      "https://wasla-deploy.onrender.com/api/client/firmSearch",
       {
         //from here u can choose the url u wnat in back-end
         method: "POST",

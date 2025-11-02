@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export async function deleteService(serviceId) {
-  const url = `http://localhost:5003/api/account_firm/delete-service?id=${serviceId}`;
+  const url = `https://wasla-deploy.onrender.com/api/account_firm/delete-service?id=${serviceId}`;
 
   try {
     const response = await axios.get(url);
@@ -12,7 +12,7 @@ export async function deleteService(serviceId) {
 }
 
 export async function displayServiceData(serviceId) {
-  const url = `http://localhost:5003/api/account_firm/getAccountFirmService?id=${serviceId}`;
+  const url = `https://wasla-deploy.onrender.com/api/account_firm/getAccountFirmService?id=${serviceId}`;
 
   try {
     const response = await axios.get(url);
@@ -38,7 +38,7 @@ export async function UpdateFirmService(
 
   try {
     const response = await axios.post(
-      "http://localhost:5003/api/account_firm/update-service",
+      "https://wasla-deploy.onrender.com/api/account_firm/update-service",
       uploadData,
       { headers: { imageType: "service" }, withCredentials: true }
     );

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export async function acceptRequest(id) {
-  const url = "http://localhost:5003/api/account_firm/acceptRequest";
+  const url = "https://wasla-deploy.onrender.com/api/account_firm/acceptRequest";
   try {
     const response = await axios.post(
       url,
@@ -16,7 +16,7 @@ export async function acceptRequest(id) {
 }
 
 export async function rejectRequest(id, msg) {
-  const url = "http://localhost:5003/api/account_firm/rejectRequest";
+  const url = "https://wasla-deploy.onrender.com/api/account_firm/rejectRequest";
   try {
     const response = await axios.post(
       url,

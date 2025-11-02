@@ -3,7 +3,7 @@ export async function passwordReset(email) {
   const userData = { email: email };
   try {
     const response = await fetch(
-      "http://localhost:5003/api/resetPassword/validateEmail",
+      "https://wasla-deploy.onrender.com/api/resetPassword/validateEmail",
       {
         //from here u can choose the url u wnat in back-end
         method: "POST",
@@ -26,7 +26,7 @@ export async function passwordReset(email) {
 }
 export async function validateOTP(OTP, email) {
   const otpS = OTP + "";
-  const url = "http://localhost:5003/api/resetPassword/validateOTP";
+  const url = "https://wasla-deploy.onrender.com/api/resetPassword/validateOTP";
   const userData = { otp: otpS, email: email };
   try {
     const response = await fetch(url, {
@@ -52,7 +52,7 @@ export async function validateOTP(OTP, email) {
 }
 
 export async function sendNewPass(email, Password, Cpassword) {
-  const url = "http://localhost:5003/api/resetPassword/storePassword";
+  const url = "https://wasla-deploy.onrender.com/api/resetPassword/storePassword";
   const userData = {
     newPassword: Password,
     email: email,

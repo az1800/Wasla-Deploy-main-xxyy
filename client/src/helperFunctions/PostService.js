@@ -15,7 +15,7 @@ export async function sendService(
   serviceForm.append("image", image);
   try {
     const response = await axios.post(
-      "http://localhost:5003/api/account_firm/firm-post-service",
+      "https://wasla-deploy.onrender.com/api/account_firm/firm-post-service",
       serviceForm,
       { headers: { imageType: "service" }, withCredentials: true }
     );
@@ -27,7 +27,7 @@ export async function sendService(
 }
 
 export async function displayFirmService(id) {
-  const url = `http://localhost:5003/api/client/firm-display-service?id=${id}`;
+  const url = `https://wasla-deploy.onrender.com/api/client/firm-display-service?id=${id}`;
   try {
     console.log("the fetch went goooooooooooooooood!!!!!!!!!!");
     const response = await axios.get(url);

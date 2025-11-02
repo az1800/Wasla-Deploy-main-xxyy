@@ -1,7 +1,7 @@
 import axios from "axios";
 export default async function LogOut() {
   try {
-    const response = await fetch("http://localhost:5003/api/auth/logout", {
+    const response = await fetch("https://wasla-deploy.onrender.com/api/auth/logout", {
       method: "POST",
       credentials: "include", // Equivalent to Axios' `withCredentials: true`
     });

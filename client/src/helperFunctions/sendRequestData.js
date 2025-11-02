@@ -8,7 +8,7 @@ export default async function sendReq(serviceID, des, budget, date) {
   };
   try {
     const response = axios.post(
-      "http://localhost:5003/api/client/post-request",
+      "https://wasla-deploy.onrender.com/api/client/post-request",
       reqData,
       { withCredentials: true }
     );

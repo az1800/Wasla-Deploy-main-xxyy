@@ -68,7 +68,7 @@ function UpdateProfile() {
 
           // Set preview image if avatar exists
           if (data.avatar) {
-            setPreviewImage("http://localhost:5003" + data.avatar);
+            setPreviewImage("https://wasla-deploy.onrender.com" + data.avatar);
           }
 
           setLoading(false); // Stop loading once data is fetched

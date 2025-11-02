@@ -31,7 +31,7 @@
 //       if (conversationId) {
 //         try {
 //           const response = await axios.get(
-//             `http://localhost:5003/api/direct_chat/conversation/${conversationId}`,
+//             `https://wasla-deploy.onrender.com/api/direct_chat/conversation/${conversationId}`,
 //             { withCredentials: false }
 //           );
 
@@ -64,7 +64,7 @@
 //       }
 
 //       const response = await axios.post(
-//         "http://localhost:5003/api/coupon/validate",
+//         "https://wasla-deploy.onrender.com/api/coupon/validate",
 //         {
 //           code: discountCode,
 //           requestId,
@@ -364,7 +364,7 @@ function Payment() {
       if (conversationId) {
         try {
           const response = await axios.get(
-            `http://localhost:5003/api/direct_chat/conversation/${conversationId}`,
+            `https://wasla-deploy.onrender.com/api/direct_chat/conversation/${conversationId}`,
             { withCredentials: false }
           );
 
@@ -402,7 +402,7 @@ function Payment() {
       }
 
       const response = await axios.post(
-        "http://localhost:5003/api/coupon/validate",
+        "https://wasla-deploy.onrender.com/api/coupon/validate",
         {
           code: discountCode,
           requestId,

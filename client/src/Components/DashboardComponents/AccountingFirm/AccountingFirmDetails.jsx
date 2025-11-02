@@ -70,7 +70,7 @@
 //     const fetchFirmDetails = async () => {
 //       try {
 //         const response = await axios.get(
-//           `http://localhost:5003/api/admin/accounting-firms/${firmId}`
+//           `https://wasla-deploy.onrender.com/api/admin/accounting-firms/${firmId}`
 //         );
 //         setFirmData(response.data.data);
 //         setLoading(false);
@@ -459,7 +459,7 @@ const AccountingFirmDetails = ({ firmId, onBackToList }) => {
       try {
         setLoading(true);
         const response = await axios.get(
-          `http://localhost:5003/api/admin/accounting-firms/${firmId}`
+          `https://wasla-deploy.onrender.com/api/admin/accounting-firms/${firmId}`
         );
         setFirmData(response.data.data);
       } catch (error) {

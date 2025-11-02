@@ -14,9 +14,5 @@ router.post("/logout", authController.postLogout);
 router.post("/signup",authController.postSignup);
 
 
-router.post('/verify-cr', authController.verifyCR);
-router.post('/verify-otp', authController.verifyOTPAndRegister);
-router.post('/firm/send-otp', authController.sendFirmOTP);
-router.post('/firm/complete-registration', authController.completeFirmRegistration);
 
-module.exports = router;//dep
+module.exports = router;

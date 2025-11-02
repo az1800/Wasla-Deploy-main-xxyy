@@ -1,7 +1,5 @@
 // export default SignUp;
 import React, { useState, useRef, useEffect } from "react";
-import axios from "axios";
-
 import {
   validateEmail,
   validatePassword,
@@ -12,7 +10,6 @@ import {
 } from "../helperFunctions/SendLoginData";
 import { useNavigate } from "react-router-dom";
 
-// Translations with AccountingPro branding
 const translations = {
   en: {
     getStarted: "Get Started Now",
@@ -203,13 +200,6 @@ function SignUp({ status }) {
   const [isLoading, setIsLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
-  const [crInfo, setCrInfo] = useState(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [otp, setOtp] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   // Form refs - matching the old code structure
   const nameRef = useRef();
@@ -250,34 +240,42 @@ function SignUp({ status }) {
   const clearPasswordError = () => setPasswordErrorMessage("");
 
   // Handle form submission - matching old code logic
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (userType !== "client") {
-      return; // Don't process form submission for firm
-    }
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsLoading(true);
+  setSubmitError("");
 
-    setIsLoading(true);
-    setSubmitError("");
-
-    try {
-      let response = await userRegisterData(
+  try {
+    let response;
+    if (userType === "client") {
+      response = await userRegisterData(
         emailRef.current.value,
         passwordRef.current.value,
         nameRef.current.value,
         phoneRef.current.value
       );
-
-      if (response === "200") {
-        navigate("/");
-      } else {
-        setSubmitError("Email already exists!");
-      }
-    } catch (error) {
-      setSubmitError("Email already exists!");
+    } else if (userType === "firm") {
+      response = await firmRegisterData({
+        email: emailRef.current.value,
+        password: passwordRef.current.value,
+        commercialRegister: commercialRegisterRef.current.value,
+        address: firmAddressRef.current.value,
+        certificationDetails: certificationDetailsRef.current.value,
+        firmName: firmNameRef.current.value
+      });
     }
 
-    setIsLoading(false);
-  };
+    if (response === "200") {
+      navigate("/");
+    } else {
+      setSubmitError("Email already exists!");
+    }
+  } catch (error) {
+    setSubmitError("Email already exists!");
+  }
+
+  setIsLoading(false);
+};
 
   // Handle sign in navigation - matching old code
   const handleSignIn = () => {
@@ -334,281 +332,92 @@ function SignUp({ status }) {
     </>
   );
 
-  const renderFirmFields = () => {
-    switch (step) {
-      case 1:
-        return (
-          <div className="space-y-6">
-            <div>
-              <label
-                htmlFor="commercialRegister"
-                className={`block text-sm font-semibold text-slate-700 mb-3`}
-              >
-                {t.commercialRegister}
-              </label>
-              <input
-                ref={commercialRegisterRef}
-                type="text"
-                id="commercialRegister"
-                className="w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl"
-                placeholder={t.enterCommercialRegister}
-                required
-              />
-            </div>
-            {error && (
-              <div className="mt-4 p-4 bg-red-50 rounded-xl">
-                <p className="text-red-600">{error}</p>
-              </div>
-            )}
-            <button
-              onClick={handleVerifyCR}
-              disabled={loading}
-              className="w-full mt-6 py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-500 to-blue-500"
-            >
-              {loading ? "Verifying..." : "Verify CR"}
-            </button>
-          </div>
-        );
+  const renderFirmFields = () => (
+    <>
+      <div>
+        <label
+          htmlFor="firmAddress"
+          className={`block text-sm font-semibold text-slate-700 mb-3 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+        >
+          {t.firmAddress}
+        </label>
+        <input
+          ref={firmAddressRef}
+          type="text"
+          id="firmAddress"
+          className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+          placeholder={t.enterFirmAddress}
+          required
+        />
+      </div>
 
-      case 2:
-        console.log("=== Step 2 Render Debug ===");
-        console.log("crInfo exists:", !!crInfo);
-        console.log("crInfo value:", crInfo);
-        console.log("crInfo.name:", crInfo?.name);
-        console.log("crInfo.crNumber:", crInfo?.crNumber);
-        console.log("crInfo keys:", crInfo ? Object.keys(crInfo) : "null");
-        console.log("========================");
+      <div>
+        <label
+          htmlFor="firmName"
+          className={`block text-sm font-semibold text-slate-700 mb-3 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+        >
+          {t.firmName}
+        </label>
+        <input
+          ref={firmNameRef}
+          type="text"
+          id="firmName"
+          className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+          placeholder={t.enterFirmName}
+          required
+        />
+      </div>
 
-        return (
-          <div className="space-y-6">
-            {crInfo && (
-              <div className="mb-6 p-6 bg-blue-50 rounded-xl">
-                <h3 className="font-semibold text-lg mb-4 text-slate-800">
-                  Company Information:
-                </h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      Company Name
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.name || "N/A"}
-                    </div>
-                  </div>
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      CR Number
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.crNumber || "N/A"}
-                    </div>
-                  </div>
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      City
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.city || "N/A"}
-                    </div>
-                  </div>
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      Status
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.status || "N/A"}
-                    </div>
-                  </div>
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      Issue Date
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.issueDate || "N/A"}
-                    </div>
-                  </div>
-                  <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-                    <label className="block text-sm font-medium text-gray-500 mb-1">
-                      Expiry Date
-                    </label>
-                    <div className="text-slate-900 font-medium">
-                      {crInfo.expiryDate || "N/A"}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-semibold text-slate-700 mb-3"
-              >
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                placeholder="Enter your email"
-                required
-              />
-            </div>
-            {error && (
-              <div className="p-4 bg-red-50 rounded-xl">
-                <p className="text-red-600">{error}</p>
-              </div>
-            )}
-            <button
-              onClick={handleSendOTP}
-              disabled={loading || !email}
-              className="w-full mt-6 py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-500 to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed hover:from-purple-600 hover:to-blue-600 transition-all"
-            >
-              {loading ? "Sending OTP..." : "Send OTP"}
-            </button>
-          </div>
-        );
-      case 3:
-        return (
-          <div className="space-y-6">
-            <div>
-              <label
-                htmlFor="otp"
-                className="block text-sm font-semibold text-slate-700 mb-3"
-              >
-                Enter OTP
-              </label>
-              <input
-                type="text"
-                id="otp"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                className="w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl"
-                placeholder="Enter OTP sent to your email"
-                required
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-semibold text-slate-700 mb-3"
-              >
-                Create Password
-              </label>
-              <input
-                type="password"
-                id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl"
-                placeholder="Enter new password"
-                required
-              />
-            </div>
-            <button
-              onClick={handleCompleteRegistration}
-              disabled={loading || !otp || !password}
-              className="w-full mt-6 py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-500 to-blue-500"
-            >
-              {loading ? "Completing Registration..." : "Complete Registration"}
-            </button>
-          </div>
-        );
-    }
-  };
+      <div>
+        <label
+          htmlFor="commercialRegister"
+          className={`block text-sm font-semibold text-slate-700 mb-3 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+        >
+          {t.commercialRegister}
+        </label>
+        <input
+          ref={commercialRegisterRef}
+          type="text"
+          id="commercialRegister"
+          className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+          placeholder={t.enterCommercialRegister}
+          required
+        />
+      </div>
 
-  const handleVerifyCR = async (e) => {
-    e.preventDefault();
-    e.stopPropagation(); // Prevent form submission
-    setLoading(true);
-    setError("");
-
-    try {
-      const response = await axios.post(
-        "http://localhost:5003/api/auth/verify-cr",
-        {
-          commercialRegister: commercialRegisterRef.current.value,
-        }
-      );
-
-      setCrInfo(response.data.crInfo);
-      setStep(2);
-    } catch (err) {
-      setError(err.response?.data?.message || "Error verifying CR");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSendOTP = async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      // Basic email validation
-      if (!email || !/\S+@\S+\.\S+/.test(email)) {
-        throw new Error("Please enter a valid email address");
-      }
-
-      const response = await axios.post(
-        "http://localhost:5003/api/auth/firm/send-otp",
-        {
-          email: email,
-          CrInfo: crInfo,
-        },
-        {
-          withCredentials: true, // Important: This ensures cookies/session are sent
-        }
-      );
-
-      if (response.data) {
-        setStep(3);
-        setError(""); // Clear any existing errors
-      }
-    } catch (err) {
-      console.error("OTP Error:", err);
-      setError(
-        err.response?.data?.message ||
-          "Failed to send verification code. Please try again."
-      );
-      setStep(2); // Stay on current step if there's an error
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleCompleteRegistration = async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      const response = await axios.post(
-        "http://localhost:5003/api/auth/firm/complete-registration",
-        {
-          email,
-          otp,
-          password,
-          CrInfo: crInfo,
-        }
-      );
-
-      // Registration successful, redirect to login
-      navigate("/Login-accountingFirm");
-    } catch (err) {
-      setError(err.response?.data?.message || "Error completing registration");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const ReadOnlyField = ({ label, value }) => (
-    <div className="bg-white/70 backdrop-blur-sm rounded-lg p-4">
-      <label className="block text-sm font-medium text-gray-500 mb-1">
-        {label}
-      </label>
-      <div className="text-slate-900 font-medium">{value}</div>
-    </div>
+      <div>
+        <label
+          htmlFor="certificationDetails"
+          className={`block text-sm font-semibold text-slate-700 mb-3 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+        >
+          {t.certificationDetails}
+        </label>
+        <input
+          ref={certificationDetailsRef}
+          type="text"
+          id="certificationDetails"
+          className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+            isRTL ? "text-right font-arabic" : "text-left"
+          }`}
+          placeholder={t.enterCertificationDetails}
+          required
+        />
+      </div>
+    </>
   );
 
   return (
@@ -687,145 +496,209 @@ function SignUp({ status }) {
               </div>
             )}
 
-            {userType === "client" ? (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {renderClientFields()}
-                {/* Rest of client form */}
-                {/* Terms Agreement */}
-                <div
-                  className={`flex items-center ${
-                    isRTL ? "flex-row-reverse" : ""
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Dynamic Fields Based on User Type */}
+              {userType === "client" && renderClientFields()}
+              {userType === "firm" && renderFirmFields()}
+
+              {/* Email Field */}
+              <div>
+                <label
+                  htmlFor="email"
+                  className={`block text-sm font-semibold text-slate-700 mb-3 ${
+                    isRTL ? "text-right font-arabic" : "text-left"
                   }`}
                 >
-                  <input
-                    type="checkbox"
-                    checked={agreeTerms}
-                    onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className={`h-4 w-4 text-purple-600 border-slate-300 rounded focus:ring-purple-500 ${
-                      isRTL ? "ml-3" : "mr-3"
+                  {t.emailAddress}
+                </label>
+                <input
+                  ref={emailRef}
+                  type="email"
+                  id="email"
+                  className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+                    isRTL ? "text-right font-arabic" : "text-left"
+                  }`}
+                  placeholder={t.enterEmail}
+                  onBlur={handleEmailErrorMessage}
+                  onFocus={clearEmailError}
+                  required
+                />
+                {emailErrorMessage && (
+                  <p
+                    className={`mt-2 text-sm text-red-600 animate-fade-in font-medium ${
+                      isRTL ? "text-right font-arabic" : "text-left"
                     }`}
-                    required
-                  />
+                  >
+                    {emailErrorMessage}
+                  </p>
+                )}
+              </div>
+
+              {/* Password Field */}
+              <div>
+                <label
+                  htmlFor="password"
+                  className={`block text-sm font-semibold text-slate-700 mb-3 ${
+                    isRTL ? "text-right font-arabic" : "text-left"
+                  }`}
+                >
+                  {t.password}
+                </label>
+                <input
+                  ref={passwordRef}
+                  type="password"
+                  id="password"
+                  className={`w-full px-4 py-4 bg-white/70 backdrop-blur-sm border border-white/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 transform hover:scale-[1.02] placeholder-slate-400 border-slate-200 ${
+                    isRTL ? "text-right font-arabic" : "text-left"
+                  }`}
+                  placeholder={t.enterPassword}
+                  onBlur={handlePasswordErrorMessage}
+                  onFocus={clearPasswordError}
+                  required
+                />
+                {passwordErrorMessage && (
+                  <p
+                    className={`mt-2 text-sm text-red-600 animate-fade-in font-medium ${
+                      isRTL ? "text-right font-arabic" : "text-left"
+                    }`}
+                  >
+                    {passwordErrorMessage}
+                  </p>
+                )}
+              </div>
+
+              {/* Terms Agreement */}
+              <div
+                className={`flex items-center ${
+                  isRTL ? "flex-row-reverse" : ""
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                  className={`h-4 w-4 text-purple-600 border-slate-300 rounded focus:ring-purple-500 ${
+                    isRTL ? "ml-3" : "mr-3"
+                  }`}
+                  required
+                />
+                <span
+                  className={`text-sm text-slate-600 font-medium ${
+                    isRTL ? "font-arabic" : ""
+                  }`}
+                >
+                  {t.agreeTerms}
+                </span>
+              </div>
+
+              {/* Sign Up Button */}
+              <button
+                type="submit"
+                disabled={isLoading || !agreeTerms}
+                className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
+                  isLoading || !agreeTerms
+                    ? "bg-slate-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 shadow-lg hover:shadow-xl"
+                } ${isRTL ? "font-arabic" : ""}`}
+              >
+                {isLoading ? (
+                  <span className="flex items-center justify-center">
+                    <svg
+                      className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
+                    {t.signingUp}
+                  </span>
+                ) : (
+                  t.signUp
+                )}
+              </button>
+
+              {/* Divider */}
+              <div className="relative my-8">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-200"></div>
+                </div>
+                <div className="relative flex justify-center text-sm">
                   <span
-                    className={`text-sm text-slate-600 font-medium ${
+                    className={`px-4 bg-white/80 text-slate-500 font-medium ${
                       isRTL ? "font-arabic" : ""
                     }`}
                   >
-                    {t.agreeTerms}
+                    {t.orContinueWith}
                   </span>
                 </div>
+              </div>
 
-                {/* Sign Up Button */}
+              {/* Social Sign Up Buttons */}
+              <div className="grid grid-cols-2 gap-4">
                 <button
-                  type="submit"
-                  disabled={isLoading || !agreeTerms}
-                  className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
-                    isLoading || !agreeTerms
-                      ? "bg-slate-400 cursor-not-allowed"
-                      : "bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 shadow-lg hover:shadow-xl"
-                  } ${isRTL ? "font-arabic" : ""}`}
+                  type="button"
+                  className="flex items-center justify-center px-4 py-3 bg-white/80 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
                 >
-                  {isLoading ? (
-                    <span className="flex items-center justify-center">
-                      <svg
-                        className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
-                      </svg>
-                      {t.signingUp}
-                    </span>
-                  ) : (
-                    t.signUp
-                  )}
+                  <svg className="w-5 h-5" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                    />
+                  </svg>
+                  <span
+                    className={`ml-2 text-sm font-medium text-slate-700 ${
+                      isRTL ? "font-arabic" : ""
+                    }`}
+                  >
+                    Google
+                  </span>
                 </button>
-
-                {/* Divider */}
-                <div className="relative my-8">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-200"></div>
-                  </div>
-                  <div className="relative flex justify-center text-sm">
-                    <span
-                      className={`px-4 bg-white/80 text-slate-500 font-medium ${
-                        isRTL ? "font-arabic" : ""
-                      }`}
-                    >
-                      {t.orContinueWith}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Social Sign Up Buttons */}
-                <div className="grid grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    className="flex items-center justify-center px-4 py-3 bg-white/80 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
+                <button
+                  type="button"
+                  className="flex items-center justify-center px-4 py-3 bg-white/80 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                      />
-                    </svg>
-                    <span
-                      className={`ml-2 text-sm font-medium text-slate-700 ${
-                        isRTL ? "font-arabic" : ""
-                      }`}
-                    >
-                      Google
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="flex items-center justify-center px-4 py-3 bg-white/80 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                  </svg>
+                  <span
+                    className={`ml-2 text-sm font-medium text-slate-700 ${
+                      isRTL ? "font-arabic" : ""
+                    }`}
                   >
-                    <svg
-                      className="w-5 h-5"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                    </svg>
-                    <span
-                      className={`ml-2 text-sm font-medium text-slate-700 ${
-                        isRTL ? "font-arabic" : ""
-                      }`}
-                    >
-                      Apple
-                    </span>
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <div className="space-y-6">{renderFirmFields()}</div>
-            )}
+                    Apple
+                  </span>
+                </button>
+              </div>
+            </form>
 
             {/* Sign In Link */}
             <p
@@ -1108,3 +981,6 @@ function SignUp({ status }) {
 }
 
 export default SignUp;
+
+
+

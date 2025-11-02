@@ -3,7 +3,7 @@
 // // import axios from "axios";
 
 // // // Configure axios with base URL
-// // axios.defaults.baseURL = "http://localhost:5003";
+// // axios.defaults.baseURL = "https://wasla-deploy.onrender.com";
 
 // // function ObjTicket() {
 // //   const [tickets, setTickets] = useState([]);
@@ -201,7 +201,7 @@
 // import LanguageSwitcher from "../LanguageSwitcher";
 
 // // Configure axios with base URL
-// axios.defaults.baseURL = "http://localhost:5003";
+// axios.defaults.baseURL = "https://wasla-deploy.onrender.com";
 
 // function ObjTicket() {
 //   const navigate = useNavigate();
@@ -523,7 +523,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 
 // Configure axios with base URL
-axios.defaults.baseURL = "http://localhost:5003";
+axios.defaults.baseURL = "https://wasla-deploy.onrender.com";
 
 function ObjTicket() {
   const { t, i18n } = useTranslation();

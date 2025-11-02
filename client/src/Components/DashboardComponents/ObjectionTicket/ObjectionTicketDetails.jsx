@@ -14,7 +14,7 @@
 // } from "lucide-react";
 
 // // Configure axios with base URL
-// axios.defaults.baseURL = "http://localhost:5003";
+// axios.defaults.baseURL = "https://wasla-deploy.onrender.com";
 
 // function ObjectionTicketDetails() {
 //   const { id } = useParams();
@@ -578,7 +578,7 @@ import {
 } from "lucide-react";
 
 // Configure axios with base URL
-axios.defaults.baseURL = "http://localhost:5003";
+axios.defaults.baseURL = "https://wasla-deploy.onrender.com";
 
 function ObjectionTicketDetails() {
   const { t, i18n } = useTranslation();

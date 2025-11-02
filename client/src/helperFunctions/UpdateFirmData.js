@@ -2,7 +2,7 @@ import axios from "axios";
 export async function displayCurrentData() {
   try {
     const response = await fetch(
-      "http://localhost:5003/api/account_firm/getAccountFirmUser",
+      "https://wasla-deploy.onrender.com/api/account_firm/getAccountFirmUser",
       {
         //from here u can choose the url u wnat in back-end
 
@@ -41,7 +41,7 @@ export async function updateFirmData(
 
   try {
     const response = await axios.post(
-      "http://localhost:5003/api/account_firm/update-account-firm",
+      "https://wasla-deploy.onrender.com/api/account_firm/update-account-firm",
       uploadData,
       { headers: { imageType: "profile" }, withCredentials: true }
     );

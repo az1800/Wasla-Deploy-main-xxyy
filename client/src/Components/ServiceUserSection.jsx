@@ -96,7 +96,7 @@
 //                   key={service._id}
 //                   state="product"
 //                   product={service}
-//                   profilePic={"http://localhost:5003" + service.image}
+//                   profilePic={"https://wasla-deploy.onrender.com" + service.image}
 //                   serviceID={service._id}
 //                 />
 //               ))
@@ -227,7 +227,7 @@ function ServicesSection({ id }) {
                   <UserServiceCard
                     state="product"
                     product={service}
-                    profilePic={"http://localhost:5003" + service.image}
+                    profilePic={"https://wasla-deploy.onrender.com" + service.image}
                     serviceID={service._id}
                   />
                 </div>
